@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Профиль — Код к 100{% endblock %}{% block content %}
+<div class="page-header"><div><div class="eyebrow">Аккаунт</div><h1>Мой профиль</h1><p>Данные помогают преподавателю точнее выстроить подготовку.</p></div><div class="profile-progress"><span>Заполнено</span><strong>{{ user.profile_completion }}%</strong><i style="width:{{ user.profile_completion }}%"></i></div></div>
+<div class="card form-card"><form method="post" class="stack-form">{% csrf_token %}{% include 'cabinet/partials/form_fields.html' %}<div class="actions"><button class="button primary">Сохранить</button><a class="button secondary" href="{% url 'dashboard' %}">Отмена</a></div></form></div>
+{% endblock %}

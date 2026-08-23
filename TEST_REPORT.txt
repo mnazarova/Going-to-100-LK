@@ -1,0 +1,23 @@
+Проверка проекта
+================
+
+Среда проверки: Django 5.2.17, Python 3.11, SQLite (изолированные тестовые настройки).
+
+Выполнено успешно:
+- python manage.py check --settings=config.test_settings
+  Результат: System check identified no issues (0 silenced).
+- python manage.py makemigrations --check --dry-run --settings=config.test_settings
+  Результат: No changes detected.
+- python manage.py test --settings=config.test_settings
+  Результат: Ran 7 tests — OK.
+- миграция пустой базы и команда seed_demo;
+- smoke-проверка 35 URL для ученика, преподавателя и гостя;
+  все ожидаемые ответы получены (200, а преподавательский раздел для ученика — 403).
+
+Покрыты тестами:
+- отсутствие публичной регистрации;
+- хеширование паролей;
+- разграничение ролей;
+- скрытие неопубликованных лекций;
+- автоматическая оценка пробника;
+- создание ученика преподавателем.

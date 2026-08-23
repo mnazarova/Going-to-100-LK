@@ -1,0 +1,34 @@
+{% load static %}
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Код к 100{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">{% block extra_head %}{% endblock %}
+</head><body class="{% if user.is_authenticated %}app-body{% else %}auth-body{% endif %}">
+{% if user.is_authenticated %}
+<div class="app-shell"><aside class="sidebar" id="sidebar">
+<a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">&lt;/&gt;</span><span><strong>Код к 100</strong><small>ЕГЭ по информатике</small></span></a>
+<nav class="sidebar-nav">
+<a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">⌂ Обзор</a>
+{% if user.is_teacher %}
+<div class="nav-caption">Управление</div>
+<a class="nav-link {% if '/teacher/students/' in request.path %}active{% endif %}" href="{% url 'teacher_students' %}">◎ Ученики</a>
+<a class="nav-link {% if '/teacher/lectures/' in request.path %}active{% endif %}" href="{% url 'teacher_lectures' %}">▤ Лекции</a>
+<a class="nav-link {% if '/teacher/lessons/' in request.path %}active{% endif %}" href="{% url 'teacher_lessons' %}">□ Расписание</a>
+<a class="nav-link {% if '/teacher/plans/' in request.path %}active{% endif %}" href="{% url 'teacher_plans' %}">✓ Личные планы</a>
+<a class="nav-link {% if '/teacher/exams/' in request.path or '/teacher/questions/' in request.path %}active{% endif %}" href="{% url 'teacher_exams' %}">◇ Пробники</a>
+<div class="nav-caption">Просмотр</div><a class="nav-link" href="{% url 'lecture_list' %}">↗ Материалы ученика</a>
+{% else %}
+<div class="nav-caption">Обучение</div>
+<a class="nav-link {% if '/lectures/' in request.path %}active{% endif %}" href="{% url 'lecture_list' %}">▤ Лекции</a>
+<a class="nav-link {% if '/schedule/' in request.path %}active{% endif %}" href="{% url 'schedule_list' %}">□ Расписание</a>
+<a class="nav-link {% if '/plan/' in request.path %}active{% endif %}" href="{% url 'plan_list' %}">✓ Мой план</a>
+<a class="nav-link {% if '/exams/' in request.path or '/attempts/' in request.path %}active{% endif %}" href="{% url 'exam_list' %}">◇ Пробники</a>
+{% endif %}
+<div class="nav-caption">Аккаунт</div><a class="nav-link" href="{% url 'profile_edit' %}">○ Профиль</a>
+</nav>
+<div class="sidebar-user"><span class="avatar">{{ user.first_name|default:user.username|first|upper }}</span><span><strong>{{ user.display_name }}</strong><small>{{ user.get_role_display }}</small></span><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-button" title="Выйти">↪</button></form></div>
+</aside><div class="main-shell"><header class="mobile-header"><button class="icon-button" data-menu-toggle>☰</button><strong>&lt;/&gt; Код к 100</strong><span class="avatar small">{{ user.first_name|default:user.username|first|upper }}</span></header><main class="content">
+{% else %}<main class="auth-shell">{% endif %}
+{% include 'cabinet/partials/messages.html' %}{% block content %}{% endblock %}
+{% if user.is_authenticated %}</main></div></div><div class="backdrop" data-menu-close></div>{% else %}</main>{% endif %}
+<script src="{% static 'js/app.js' %}"></script>{% block extra_js %}{% endblock %}</body></html>
